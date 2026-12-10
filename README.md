@@ -1,6 +1,6 @@
 # Lightweight Automotive Mounting Bracket Optimization
 
-**SolidWorks | Finite Element Analysis (FEA) | Python | Structural Optimization**
+**SolidWorks | Finite Element Analysis (FEA) | Python | Structural Optimization | GD&T**
 
 An independent mechanical engineering project focused on designing, analyzing, and optimizing a lightweight automotive mounting bracket through iterative CAD modifications, finite element simulations, mesh refinement, and Python-based engineering analysis.
 
@@ -29,6 +29,7 @@ The final design achieved a **49.19% mass reduction** while meeting the selected
 - Assess mesh sensitivity through a mesh-refinement study.
 - Evaluate material alternatives.
 - Develop a Python engineering tool for calculations, design comparisons, data visualization, and automated reporting.
+- Develop an engineering drawing incorporating geometric dimensioning and tolerancing (GD&T), datum references, and dimensional tolerances.
 
 ## 2. CAD Design and FEA Setup
 
@@ -139,13 +140,14 @@ I developed a Python program to organize SolidWorks FEA results and support the 
 
 | Technology | Application |
 |---|---|
-| SolidWorks | 3D CAD modeling and engineering drawings |
+| SolidWorks | 3D CAD modeling, engineering drawings, and GD&T |
 | SolidWorks Simulation | Static FEA and mesh refinement |
 | Python | Engineering calculations and automation |
 | NumPy | Numerical calculations |
 | Matplotlib | Engineering graphs and data visualization |
 | JSON | Design and simulation data storage |
 | fpdf2 | Automated PDF report generation |
+| ASME Y14.5-2018 | Geometric dimensioning and tolerancing reference |
 
 ### Running the Python Program
 
@@ -175,13 +177,71 @@ python main.py
 
 The program reads design and simulation records from the `data/` directory. Generated graphs and reports are saved locally in the corresponding output directories.
 
-## 6. Engineering Drawing
+## 6. Engineering Drawing and GD&T
 
-![Final Engineering Drawing](figures/final_bracket_drawing.png)
+The engineering drawing documents the final bracket geometry, principal dimensions, mounting-hole locations, dimensional tolerances, and geometric dimensioning and tolerancing (GD&T).
 
-The drawing documents the final bracket geometry, principal dimensions, mounting-hole locations, and design designation **AMB-001**.
+| Drawing Information | Specification |
+|---|---|
+| Drawing Number | AMB-001 |
+| Current Revision | B |
+| Material | Aluminum 6061-T6 |
+| Drawing Standard Reference | ASME Y14.5-2018 |
+| Drawing Scale | 1:2 |
+| Sheet Size | A3 |
+| Nominal Mass | 111.68 g |
+| Units | Millimeters |
 
-[View Final Engineering Drawing (PDF)](documentation/AMB-001_Drawing.pdf)
+### Revision B — Updated Engineering Drawing
+
+Revision B expands the original engineering drawing by incorporating geometric tolerances, datum references, dimensional tolerances, and general manufacturing notes.
+
+### Datum Reference System
+
+| Datum | Reference Feature |
+|---|---|
+| A | Bottom mounting surface |
+| B | Rear vertical mounting surface |
+| C | Side surface of the bracket base |
+
+### Geometric Dimensioning and Tolerancing
+
+| Geometric Control | Tolerance | Application |
+|---|---|---|
+| Flatness | 0.10 mm | Bottom mounting surface |
+| Perpendicularity | 0.20 mm | Vertical surface relative to datum A |
+| Position | Ø0.20 mm | Two base mounting holes relative to A, B, and C |
+| Position | Ø0.20 mm | Vertical mounting hole relative to B, A, and C |
+
+### Dimensional Tolerancing
+
+Revision B also incorporates:
+
+- Basic dimensions for mounting-hole locations.
+- Mounting-hole diameter tolerances of ±0.10 mm.
+- Material-removal hole diameter tolerances of ±0.25 mm.
+- Plate thickness tolerances of ±0.10 mm.
+- Specified tolerances for overall dimensions and corner radii.
+- General linear tolerance of ±0.25 mm unless otherwise specified.
+- General angular tolerance of ±0.25° unless otherwise specified.
+- Deburring and sharp-edge removal instructions.
+
+These additions communicate dimensional and geometric requirements for manufacturing and inspection. The tolerances are selected engineering requirements for this educational project and have not been validated through manufacturing or assembly testing.
+
+The original bracket geometry, nominal mass, and FEA results remain unchanged.
+
+**[View Current Engineering Drawing — Revision B (PDF)](documentation/AMB-001_Rev_B.pdf)**
+
+### Drawing Revision History
+
+| Revision | Description | Date |
+|---|---|---|
+| A | Initial engineering drawing documenting final bracket geometry and nominal dimensions | October 17, 2026 |
+| B | Added GD&T, datum references, dimensional tolerances, and general manufacturing notes | December 10, 2026 |
+
+[View Original Engineering Drawing — Revision A (PDF)](documentation/AMB-001_Drawing.pdf)
+
+Revision A is retained for documentation and revision history.
 
 ## 7. Engineering Documentation
 
@@ -209,10 +269,12 @@ The analysis does not include:
 - Vibration and dynamic loading.
 - Impact loading.
 - Bolt preload and detailed contact behavior.
-- Manufacturing tolerances.
+- Effects of manufacturing tolerances and geometric deviations on structural performance.
 - Physical prototype testing.
 
-The results are appropriate for evaluating the selected educational design case. Additional engineering analysis, realistic boundary conditions, and experimental validation would be necessary before considering the bracket for an actual automotive application.
+Although Revision B introduces dimensional and geometric tolerances, their effects on structural performance, assembly fit, and manufacturing feasibility have not been experimentally validated.
+
+The results are appropriate for evaluating the selected educational design case. Additional engineering analysis, realistic boundary conditions, manufacturing evaluation, and experimental validation would be necessary before considering the bracket for an actual automotive application.
 
 ## 9. Conclusion
 
@@ -224,13 +286,17 @@ Under the assumed 100 N static load, the final design recorded:
 - **Maximum displacement:** 0.09300 mm
 - **Yield-based factor of safety:** 8.50
 
-The project demonstrates an integrated engineering workflow combining CAD design, finite element simulation, structural optimization, mesh refinement, Python-based data analysis, and technical documentation.
+The updated engineering drawing incorporates GD&T, datum references, dimensional tolerances, and drawing revision control, extending the project beyond CAD modeling and structural simulation into technical manufacturing documentation.
+
+The project demonstrates an integrated engineering workflow combining CAD design, finite element simulation, structural optimization, mesh refinement, Python-based data analysis, geometric dimensioning and tolerancing, and technical documentation.
 
 ---
 
 **Project Type:** Independent Mechanical Engineering Project
 
 **Tools:** SolidWorks, SolidWorks Simulation, Python
+
+**Engineering Skills:** CAD Modeling, FEA, Structural Optimization, Mesh Refinement, GD&T, Engineering Drawings, Dimensional Tolerancing, Technical Documentation
 
 **Author:** Nathinael Solomon Befekadu
 
